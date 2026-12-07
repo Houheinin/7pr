@@ -1,0 +1,167 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+.page-header, main {
+  width: min(100%, 1232px);
+  margin-inline: auto;
+  padding: var(--space);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header strong { font-size: 1.375rem; }
+.page-header button { font-size: .875rem; }
+main { padding-bottom: 48px; }
+h1 { margin: 0; font-size: 1.875rem; }
+
+.stats, .toolbar, .projects {
+  display: grid;
+  gap: var(--space);
+  margin-block: var(--space);
+}
+
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+.stats > div, .project {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.stats > div { padding: 9px; font-size: .8125rem; }
+.stats strong { display: block; margin-top: 5px; font-size: 1.625rem; }
+.toolbar { gap: 8px; }
+
+button, input, select, textarea {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+button { cursor: pointer; }
+#theme, #retry, button[type="submit"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+#add { text-align: left; }
+button:hover:enabled { text-decoration: underline; }
+:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+label { display: grid; min-width: 0; gap: 4px; }
+.toolbar :is(input, select), .project select, form :is(input, textarea) { width: 100%; }
+
+.project {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto;
+  align-items: start;
+  gap: 10px;
+  padding: 14px;
+}
+
+.project h2 { margin: 0; font-size: 1.125rem; }
+.description { margin: -4px 0 2px; font-size: .9375rem; }
+.project select { min-height: 36px; padding-block: 5px; font-size: .875rem; }
+.progress-label { gap: 6px; font-size: .8125rem; }
+
+progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--track);
+  accent-color: var(--accent);
+}
+
+progress::-webkit-progress-bar { background: var(--track); }
+progress::-webkit-progress-value { border-radius: 999px; background: var(--accent); }
+progress::-moz-progress-bar { border-radius: 999px; background: var(--accent); }
+
+.delete-button {
+  justify-self: start;
+  margin-left: -6px;
+  padding-inline: 5px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--danger);
+  font-size: .875rem;
+}
+
+.notice:not(:empty) {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.notice:empty { margin: 0; }
+.notice--warning:not(:empty) { background: var(--notice-bg); color: var(--notice-text); }
+.notice--error:not(:empty), .field-error { color: var(--danger); }
+.field-error { font-size: .875rem; }
+.field-error:empty { display: none; }
+[aria-invalid="true"] { border-color: var(--danger); }
+
+dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop { background: var(--backdrop); }
+dialog h2 { margin: 0 0 var(--space); }
+dialog form { display: grid; gap: 12px; }
+textarea { resize: vertical; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .stats, .toolbar { gap: var(--space); }
+  .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .toolbar { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
+  .stats, .toolbar { margin-bottom: 26px; }
+}
